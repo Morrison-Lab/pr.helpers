@@ -2,9 +2,9 @@
   {
     "objectID": "NEWS.html",
     "href": "NEWS.html",
-    "title": "rpt (development version)",
+    "title": "pr.helpers (development version)",
     "section": "",
-    "text": "rpt (development version)\n\nSwitched from pkgdown to altdoc for documentation generation. Now using Quarto Website for documentation with native math equation support via MathJax.\nRemoved pkgdown-specific configurations and workflows.\nRetained RevealJS multi-format support for Quarto vignettes and articles.\nFixed index page rendering by switching from index.md to index.qmd to properly process Quarto include directive (#58)\nSwitched from pkgdown to altdoc (#45)\nUpdated lintr configuration to match serodynamics reference with enhanced linter rules\nPR preview comments now use recreate: true to ensure they always appear at the bottom of the PR conversation, preventing them from being hidden in collapsed sections (#31)\nAdded RevealJS presentation format for Quarto vignettes and articles in pkgdown documentation. HTML pages now display an “Other Formats” section with links to slide versions (#29)\n\n\n\nrpt 0.0.0.9000\n\nInitial development version",
+    "text": "pr.helpers (development version)\n\nThe documentation of the development version is now at https://morrison-lab.github.io/pr.helpers/dev/. The old addresses redirect there. A later release will get a copy of its own, and a menu lists the versions. The site is now built by the shared altdoc-multiversion-docs.yml workflow in Morrison-Lab/gha: one job builds it with a token that can only read, and a second job deploys it. The link to the site in the advanced article now names its current address.\nThe workflows now ask for only the permissions that they need. Apart from the Copilot setup, the checkout steps in this repository’s own workflow files no longer store the job’s token. The documentation workflow no longer pastes the tag typed for a manual run into a shell command. A new check, lint-workflows.yml, fails a pull request that brings such a problem back.\nThe /document and /style comment commands no longer run a pull request’s code with a token that can write. One job runs the code with a token that can only read, and a second job pushes the changed files. The commands refuse a pull request from a fork, since the workflow’s token cannot push there, and stop when the branch changes while they run.\nThe workflows now name each action from outside the lab by its full commit, with the version in a comment, so an action’s owner cannot change the code that they run. Dependabot now proposes updates of both each week, and its pull requests skip the version and NEWS.md checks.\nThe documentation check (R-check-docs.yml) now calls the shared check-extra.yml workflow in Morrison-Lab/gha instead of carrying its own copy. It checks the same files as before.\nAdded AGENTS.md and .claude/settings.json so AI coding agents load the shared lab rules from Morrison-Lab/ai-config; both are excluded from the package build.\nThe docs workflow installs the R package from quarto-dev/quarto-r, because quarto-dev/quarto has no R package and failed dependency resolution (gha#1137).\nThe documentation check no longer fails when a newer roxygen2 only rewrites the Config/roxygen2/version or RoxygenNote field in DESCRIPTION. It still fails on any other change to DESCRIPTION, NAMESPACE, or man/.\nAdded pr_init(), pr_resume(), pr_fetch(), pr_push(), pr_pull(), pr_merge_main(), pr_view(), pr_pause(), pr_finish(), and pr_forget() helpers for pull/merge request workflows inspired by {usethis} and extended for GitLab support.\nAdded pr_request_url() to generate GitHub pull request and GitLab merge request URLs from git remotes.\nSwitched from pkgdown to altdoc for documentation generation. Now using Quarto Website for documentation with native math equation support via MathJax.\nRemoved pkgdown-specific configurations and workflows.\nRetained RevealJS multi-format support for Quarto vignettes and articles.\nFixed index page rendering by switching from index.md to index.qmd to properly process Quarto include directive (#58)\nSwitched from pkgdown to altdoc (#45)\nUpdated lintr configuration to match serodynamics reference with enhanced linter rules\nPR preview comments now use recreate: true to ensure they always appear at the bottom of the PR conversation, preventing them from being hidden in collapsed sections (#31)\nAdded RevealJS presentation format for Quarto vignettes and articles in pkgdown documentation. HTML pages now display an “Other Formats” section with links to slide versions (#29)\n\n\n\npr.helpers 0.0.0.9000\n\nInitial development version",
     "crumbs": [
       "Documentation",
       "News"
@@ -13,9 +13,9 @@
   {
     "objectID": "CONTRIBUTING.html",
     "href": "CONTRIBUTING.html",
-    "title": "Contributing to rpt",
+    "title": "Contributing to pr.helpers",
     "section": "",
-    "text": "This document outlines how to propose a change to this project. For a detailed discussion on contributing to this and other packages, please see the tidyverse’s development contributing guide and code review principles.\n\n\nYou can fix typos, spelling mistakes, or grammatical errors in the documentation directly using the GitHub web interface, as long as the changes are made in the source file. This generally means you’ll need to edit roxygen2 comments in an .R, not a .Rd file. You can find the .R file that generates the .Rd by reading the comment in the first line.\n\n\n\nIf you want to make a bigger change, it’s a good idea to first file an issue and make sure someone from the team agrees that it’s needed. If you’ve found a bug, please file an issue that illustrates the bug with a minimal reprex (this will also help you write a unit test, if needed). See the tidyverse guide on how to create a great issue for more advice.\n\n\n\nFork the package and clone onto your computer. If you haven’t done this before, we recommend using usethis::create_from_github(\"UCD-SERG/rpt\", fork = TRUE).\nInstall all development dependencies with devtools::install_dev_deps(), and then make sure the package passes R CMD check by running devtools::check(). If R CMD check doesn’t pass cleanly, it’s a good idea to ask for help before continuing.\nCreate a Git branch for your pull request (PR). We recommend using usethis::pr_init(\"brief-description-of-change\").\nMake your changes, commit to git, and then create a PR by running usethis::pr_push(), and following the prompts in your browser.\n\nThe title of your PR should briefly describe the change.\nThe body of your PR should contain Fixes #issue-number.\nYour changes should conform to the tidyverse code style guidelines and design principles described below.\n\nFor user-facing changes, add a bullet to the top of NEWS.md (i.e. just below the first header). Follow the style described in https://style.tidyverse.org/news.html.\nGitHub will automatically check your PR to see if the package is still functional on Mac OS, Windows, and Linux; if not, you will receive an email describing the problems.\n\nFor help decoding errors, try this resource: https://github.com/r-lib/actions?tab=readme-ov-file#where-to-find-help.\n\n\n\n\n\n\nNew code should follow the tidyverse style guide and design principles. You can use the lintr package to automatically check for some style and design issues and the styler package to automatically correct some issues. Please don’t restyle code that has nothing to do with your PR.\nWe use roxygen2, with Markdown syntax, for documentation.\nWe use testthat for unit tests. Contributions with test cases included are easier to accept.\n\n\n\n\n\nPlease note that this project is released with a Contributor Code of Conduct. By contributing to this project you agree to abide by its terms.",
+    "text": "This document outlines how to propose a change to this project. For a detailed discussion on contributing to this and other packages, please see the tidyverse’s development contributing guide and code review principles.\n\n\nYou can fix typos, spelling mistakes, or grammatical errors in the documentation directly using the GitHub web interface, as long as the changes are made in the source file. This generally means you’ll need to edit roxygen2 comments in an .R, not a .Rd file. You can find the .R file that generates the .Rd by reading the comment in the first line.\n\n\n\nIf you want to make a bigger change, it’s a good idea to first file an issue and make sure someone from the team agrees that it’s needed. If you’ve found a bug, please file an issue that illustrates the bug with a minimal reprex (this will also help you write a unit test, if needed). See the tidyverse guide on how to create a great issue for more advice.\n\n\n\nFork the package and clone onto your computer. If you haven’t done this before, we recommend using usethis::create_from_github(\"d-morrison/pr.helpers\", fork = TRUE).\nInstall all development dependencies with devtools::install_dev_deps(), and then make sure the package passes R CMD check by running devtools::check(). If R CMD check doesn’t pass cleanly, it’s a good idea to ask for help before continuing.\nCreate a Git branch for your pull request (PR). We recommend using usethis::pr_init(\"brief-description-of-change\").\nMake your changes, commit to git, and then create a PR by running usethis::pr_push(), and following the prompts in your browser.\n\nThe title of your PR should briefly describe the change.\nThe body of your PR should contain Fixes #issue-number.\nYour changes should conform to the tidyverse code style guidelines and design principles described below.\n\nFor user-facing changes, add a bullet to the top of NEWS.md (i.e. just below the first header). Follow the style described in https://style.tidyverse.org/news.html.\nGitHub will automatically check your PR to see if the package is still functional on Mac OS, Windows, and Linux; if not, you will receive an email describing the problems.\n\nFor help decoding errors, try this resource: https://github.com/r-lib/actions?tab=readme-ov-file#where-to-find-help.\n\n\n\n\n\n\nNew code should follow the tidyverse style guide and design principles. You can use the lintr package to automatically check for some style and design issues and the styler package to automatically correct some issues. Please don’t restyle code that has nothing to do with your PR.\nWe use roxygen2, with Markdown syntax, for documentation.\nWe use testthat for unit tests. Contributions with test cases included are easier to accept.\n\n\n\n\n\nPlease note that this project is released with a Contributor Code of Conduct. By contributing to this project you agree to abide by its terms.",
     "crumbs": [
       "Documentation",
       "Contributing"
@@ -24,7 +24,7 @@
   {
     "objectID": "CONTRIBUTING.html#fixing-typos",
     "href": "CONTRIBUTING.html#fixing-typos",
-    "title": "Contributing to rpt",
+    "title": "Contributing to pr.helpers",
     "section": "",
     "text": "You can fix typos, spelling mistakes, or grammatical errors in the documentation directly using the GitHub web interface, as long as the changes are made in the source file. This generally means you’ll need to edit roxygen2 comments in an .R, not a .Rd file. You can find the .R file that generates the .Rd by reading the comment in the first line.",
     "crumbs": [
@@ -35,9 +35,9 @@
   {
     "objectID": "CONTRIBUTING.html#bigger-changes",
     "href": "CONTRIBUTING.html#bigger-changes",
-    "title": "Contributing to rpt",
+    "title": "Contributing to pr.helpers",
     "section": "",
-    "text": "If you want to make a bigger change, it’s a good idea to first file an issue and make sure someone from the team agrees that it’s needed. If you’ve found a bug, please file an issue that illustrates the bug with a minimal reprex (this will also help you write a unit test, if needed). See the tidyverse guide on how to create a great issue for more advice.\n\n\n\nFork the package and clone onto your computer. If you haven’t done this before, we recommend using usethis::create_from_github(\"UCD-SERG/rpt\", fork = TRUE).\nInstall all development dependencies with devtools::install_dev_deps(), and then make sure the package passes R CMD check by running devtools::check(). If R CMD check doesn’t pass cleanly, it’s a good idea to ask for help before continuing.\nCreate a Git branch for your pull request (PR). We recommend using usethis::pr_init(\"brief-description-of-change\").\nMake your changes, commit to git, and then create a PR by running usethis::pr_push(), and following the prompts in your browser.\n\nThe title of your PR should briefly describe the change.\nThe body of your PR should contain Fixes #issue-number.\nYour changes should conform to the tidyverse code style guidelines and design principles described below.\n\nFor user-facing changes, add a bullet to the top of NEWS.md (i.e. just below the first header). Follow the style described in https://style.tidyverse.org/news.html.\nGitHub will automatically check your PR to see if the package is still functional on Mac OS, Windows, and Linux; if not, you will receive an email describing the problems.\n\nFor help decoding errors, try this resource: https://github.com/r-lib/actions?tab=readme-ov-file#where-to-find-help.\n\n\n\n\n\n\nNew code should follow the tidyverse style guide and design principles. You can use the lintr package to automatically check for some style and design issues and the styler package to automatically correct some issues. Please don’t restyle code that has nothing to do with your PR.\nWe use roxygen2, with Markdown syntax, for documentation.\nWe use testthat for unit tests. Contributions with test cases included are easier to accept.",
+    "text": "If you want to make a bigger change, it’s a good idea to first file an issue and make sure someone from the team agrees that it’s needed. If you’ve found a bug, please file an issue that illustrates the bug with a minimal reprex (this will also help you write a unit test, if needed). See the tidyverse guide on how to create a great issue for more advice.\n\n\n\nFork the package and clone onto your computer. If you haven’t done this before, we recommend using usethis::create_from_github(\"d-morrison/pr.helpers\", fork = TRUE).\nInstall all development dependencies with devtools::install_dev_deps(), and then make sure the package passes R CMD check by running devtools::check(). If R CMD check doesn’t pass cleanly, it’s a good idea to ask for help before continuing.\nCreate a Git branch for your pull request (PR). We recommend using usethis::pr_init(\"brief-description-of-change\").\nMake your changes, commit to git, and then create a PR by running usethis::pr_push(), and following the prompts in your browser.\n\nThe title of your PR should briefly describe the change.\nThe body of your PR should contain Fixes #issue-number.\nYour changes should conform to the tidyverse code style guidelines and design principles described below.\n\nFor user-facing changes, add a bullet to the top of NEWS.md (i.e. just below the first header). Follow the style described in https://style.tidyverse.org/news.html.\nGitHub will automatically check your PR to see if the package is still functional on Mac OS, Windows, and Linux; if not, you will receive an email describing the problems.\n\nFor help decoding errors, try this resource: https://github.com/r-lib/actions?tab=readme-ov-file#where-to-find-help.\n\n\n\n\n\n\nNew code should follow the tidyverse style guide and design principles. You can use the lintr package to automatically check for some style and design issues and the styler package to automatically correct some issues. Please don’t restyle code that has nothing to do with your PR.\nWe use roxygen2, with Markdown syntax, for documentation.\nWe use testthat for unit tests. Contributions with test cases included are easier to accept.",
     "crumbs": [
       "Documentation",
       "Contributing"
@@ -46,7 +46,7 @@
   {
     "objectID": "CONTRIBUTING.html#code-of-conduct",
     "href": "CONTRIBUTING.html#code-of-conduct",
-    "title": "Contributing to rpt",
+    "title": "Contributing to pr.helpers",
     "section": "",
     "text": "Please note that this project is released with a Contributor Code of Conduct. By contributing to this project you agree to abide by its terms.",
     "crumbs": [
@@ -59,7 +59,7 @@
     "href": "CITATION.html",
     "title": "Citation",
     "section": "",
-    "text": "Citation\nTo cite package ‘rpt’ in publications use:\n\nLast F (2026). rpt: What the Package Does (One Line, Title Case). R package version 0.0.0.9011, https://github.com/UCD-SERG/rpt.",
+    "text": "Citation\nTo cite package ‘pr.helpers’ in publications use:\n\nMorrison D (2027). pr.helpers: Helpers for Pull and Merge Request Git Workflows. R package version 0.0.0.9020, https://github.com/d-morrison/pr.helpers.",
     "crumbs": [
       "Documentation",
       "Citation"
@@ -70,7 +70,7 @@
     "href": "vignettes/getting-started.html",
     "title": "Getting Started",
     "section": "",
-    "text": "Codelibrary(rpt)",
+    "text": "Codelibrary(pr.helpers)",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -82,7 +82,7 @@
     "href": "vignettes/getting-started.html#introduction",
     "title": "Getting Started",
     "section": "\n1 Introduction",
-    "text": "1 Introduction\nThis vignette provides an introduction to the rpt package.",
+    "text": "1 Introduction\nThis vignette provides an introduction to the pr.helpers package.",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -118,7 +118,7 @@
     "href": "vignettes/getting-started-revealjs.html#introduction",
     "title": "Getting Started",
     "section": "1 Introduction",
-    "text": "1 Introduction\nThis vignette provides an introduction to the {rpt} package."
+    "text": "1 Introduction\nThis vignette provides an introduction to the {pr.helpers} package."
   },
   {
     "objectID": "vignettes/getting-started-revealjs.html#basic-usage",
@@ -135,35 +135,114 @@
     "text": "3 Next Steps\nFor more information, see the package documentation."
   },
   {
-    "objectID": "man/rpt-package.html",
-    "href": "man/rpt-package.html",
-    "title": "rpt",
+    "objectID": "man/pull-requests.html",
+    "href": "man/pull-requests.html",
+    "title": "pr.helpers",
     "section": "",
-    "text": "What the package does (one paragraph).\n\n\n\nMaintainer: First Last first.last@example.com\n\n\n\nUseful links:\n\n\nhttps://github.com/UCD-SERG/rpt\n\n\nhttps://ucd-serg.github.io/rpt/\n\n\nReport bugs at https://github.com/UCD-SERG/rpt/issues",
+    "text": "The pr_*() family helps with common pull request (GitHub) and merge request (GitLab) workflows from a local Git repository.\nThese helpers are inspired by the usethis::pr_*() family and adapted for this package’s GitHub/GitLab support.\n\n\n\npr_init(branch)\n\npr_resume(branch = NULL)\n\npr_fetch(number, target = c(\"source\", \"primary\"))\n\npr_push()\n\npr_pull()\n\npr_merge_main(target = c(\"source\", \"primary\"))\n\npr_view(number = NULL, target = c(\"source\", \"primary\"))\n\npr_pause(target = c(\"source\", \"primary\"))\n\npr_finish(number = NULL, target = c(\"source\", \"primary\"))\n\npr_forget()\n\n\n\n\n\n\n\nbranch\n\n\nName of a branch.\n\n\n\n\nnumber\n\n\nPull/merge request number.\n\n\n\n\ntarget\n\n\nWhich remote should be treated as the destination repository? Use “source” (defaults to upstream when present, otherwise origin) or “primary” (always origin).\n\n\n\n\n\n\nAdapted from pull request helper concepts in the usethis package: https://github.com/r-lib/usethis/blob/main/R/pr.R (MIT License).",
     "crumbs": [
       "Documentation",
       "Reference",
-      "rpt-package"
+      "pull-requests"
     ]
   },
   {
-    "objectID": "man/rpt-package.html#rpt-what-the-package-does-one-line-title-case",
-    "href": "man/rpt-package.html#rpt-what-the-package-does-one-line-title-case",
-    "title": "rpt",
+    "objectID": "man/pull-requests.html#helpers-for-pullmerge-request-workflows",
+    "href": "man/pull-requests.html#helpers-for-pullmerge-request-workflows",
+    "title": "pr.helpers",
     "section": "",
-    "text": "What the package does (one paragraph).\n\n\n\nMaintainer: First Last first.last@example.com\n\n\n\nUseful links:\n\n\nhttps://github.com/UCD-SERG/rpt\n\n\nhttps://ucd-serg.github.io/rpt/\n\n\nReport bugs at https://github.com/UCD-SERG/rpt/issues",
+    "text": "The pr_*() family helps with common pull request (GitHub) and merge request (GitLab) workflows from a local Git repository.\nThese helpers are inspired by the usethis::pr_*() family and adapted for this package’s GitHub/GitLab support.\n\n\n\npr_init(branch)\n\npr_resume(branch = NULL)\n\npr_fetch(number, target = c(\"source\", \"primary\"))\n\npr_push()\n\npr_pull()\n\npr_merge_main(target = c(\"source\", \"primary\"))\n\npr_view(number = NULL, target = c(\"source\", \"primary\"))\n\npr_pause(target = c(\"source\", \"primary\"))\n\npr_finish(number = NULL, target = c(\"source\", \"primary\"))\n\npr_forget()\n\n\n\n\n\n\n\nbranch\n\n\nName of a branch.\n\n\n\n\nnumber\n\n\nPull/merge request number.\n\n\n\n\ntarget\n\n\nWhich remote should be treated as the destination repository? Use “source” (defaults to upstream when present, otherwise origin) or “primary” (always origin).\n\n\n\n\n\n\nAdapted from pull request helper concepts in the usethis package: https://github.com/r-lib/usethis/blob/main/R/pr.R (MIT License).",
     "crumbs": [
       "Documentation",
       "Reference",
-      "rpt-package"
+      "pull-requests"
+    ]
+  },
+  {
+    "objectID": "man/pr.helpers-package.html",
+    "href": "man/pr.helpers-package.html",
+    "title": "pr.helpers",
+    "section": "",
+    "text": "Provides helper functions for common pull request and merge request workflows from a local Git repository. Includes utilities for creating and switching branches, fetching requests by number, generating request URLs, and syncing with the default branch across GitHub and GitLab remotes.\n\n\n\nMaintainer: David Morrison 2474437+d-morrison@users.noreply.github.com\nAuthors:\n\n\nDavid Morrison 2474437+d-morrison@users.noreply.github.com\n\n\n\n\n\nUseful links:\n\n\nhttps://github.com/d-morrison/pr.helpers\n\n\nReport bugs at https://github.com/d-morrison/pr.helpers/issues",
+    "crumbs": [
+      "Documentation",
+      "Reference",
+      "pr.helpers-package"
+    ]
+  },
+  {
+    "objectID": "man/pr.helpers-package.html#pr.helpers-helpers-for-pull-and-merge-request-git-workflows",
+    "href": "man/pr.helpers-package.html#pr.helpers-helpers-for-pull-and-merge-request-git-workflows",
+    "title": "pr.helpers",
+    "section": "",
+    "text": "Provides helper functions for common pull request and merge request workflows from a local Git repository. Includes utilities for creating and switching branches, fetching requests by number, generating request URLs, and syncing with the default branch across GitHub and GitLab remotes.\n\n\n\nMaintainer: David Morrison 2474437+d-morrison@users.noreply.github.com\nAuthors:\n\n\nDavid Morrison 2474437+d-morrison@users.noreply.github.com\n\n\n\n\n\nUseful links:\n\n\nhttps://github.com/d-morrison/pr.helpers\n\n\nReport bugs at https://github.com/d-morrison/pr.helpers/issues",
+    "crumbs": [
+      "Documentation",
+      "Reference",
+      "pr.helpers-package"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "{pr.helpers} (PR helpers package)",
+    "section": "",
+    "text": "{pr.helpers} streamlines common pull request (GitHub) and merge request (GitLab) workflows from the command line in an R session.\n\n\nYou can install the development version of {pr.helpers} from GitHub with:\n# install.packages(\"pak\")\npak::pak(\"d-morrison/pr.helpers\")\n\n\n\nThis example builds a pull request URL for a feature branch:\nlibrary(pr.helpers)\npr_request_url(\n  \"https://github.com/acme/widgets.git\",\n  source_branch = \"feature/new-report\",\n  target_branch = \"main\"\n)\n#&gt; [1] \"https://github.com/acme/widgets/compare/main...feature%2Fnew-report?expand=1\"\n\n\n\n\n\nThis package uses altdoc with Quarto to build its documentation site. To build and preview the documentation locally:\n# Load the package\npkgload::load_all()\n\n# Render the documentation\naltdoc::render_docs()\n\n# Preview the site\naltdoc::preview_docs()\nThe documentation is automatically built and deployed to GitHub Pages via GitHub Actions when changes are pushed to the main branch.\n\n\n\n\nPlease note that the {pr.helpers} project is released with a Contributor Code of Conduct. By contributing to this project, you agree to abide by its terms.",
+    "crumbs": [
+      "Documentation",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#installation",
+    "href": "index.html#installation",
+    "title": "{pr.helpers} (PR helpers package)",
+    "section": "",
+    "text": "You can install the development version of {pr.helpers} from GitHub with:\n# install.packages(\"pak\")\npak::pak(\"d-morrison/pr.helpers\")",
+    "crumbs": [
+      "Documentation",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#example",
+    "href": "index.html#example",
+    "title": "{pr.helpers} (PR helpers package)",
+    "section": "",
+    "text": "This example builds a pull request URL for a feature branch:\nlibrary(pr.helpers)\npr_request_url(\n  \"https://github.com/acme/widgets.git\",\n  source_branch = \"feature/new-report\",\n  target_branch = \"main\"\n)\n#&gt; [1] \"https://github.com/acme/widgets/compare/main...feature%2Fnew-report?expand=1\"",
+    "crumbs": [
+      "Documentation",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#development",
+    "href": "index.html#development",
+    "title": "{pr.helpers} (PR helpers package)",
+    "section": "",
+    "text": "This package uses altdoc with Quarto to build its documentation site. To build and preview the documentation locally:\n# Load the package\npkgload::load_all()\n\n# Render the documentation\naltdoc::render_docs()\n\n# Preview the site\naltdoc::preview_docs()\nThe documentation is automatically built and deployed to GitHub Pages via GitHub Actions when changes are pushed to the main branch.",
+    "crumbs": [
+      "Documentation",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#code-of-conduct",
+    "href": "index.html#code-of-conduct",
+    "title": "{pr.helpers} (PR helpers package)",
+    "section": "",
+    "text": "Please note that the {pr.helpers} project is released with a Contributor Code of Conduct. By contributing to this project, you agree to abide by its terms.",
+    "crumbs": [
+      "Documentation",
+      "Home"
     ]
   },
   {
     "objectID": "man/example_function.html",
     "href": "man/example_function.html",
-    "title": "rpt",
+    "title": "pr.helpers",
     "section": "",
-    "text": "This is an example function that demonstrates basic functionality.\n\nexample_function(x)\n\n\n\n\nx\n\n\nA numeric vector\n\n\nThe median of the input vector\n\n\nCodelibrary(\"rpt\")\n\nexample_function(c(1, 2, 3, 4, 5))\n\n[1] 3",
+    "text": "This is an example function that demonstrates basic functionality.\n\nexample_function(x)\n\n\n\n\nx\n\n\nA numeric vector\n\n\nThe median of the input vector\n\n\nCodelibrary(\"pr.helpers\")\n\nexample_function(c(1, 2, 3, 4, 5))\n\n[1] 3",
     "crumbs": [
       "Documentation",
       "Reference",
@@ -173,9 +252,9 @@
   {
     "objectID": "man/example_function.html#example-function",
     "href": "man/example_function.html#example-function",
-    "title": "rpt",
+    "title": "pr.helpers",
     "section": "",
-    "text": "This is an example function that demonstrates basic functionality.\n\nexample_function(x)\n\n\n\n\nx\n\n\nA numeric vector\n\n\nThe median of the input vector\n\n\nCodelibrary(\"rpt\")\n\nexample_function(c(1, 2, 3, 4, 5))\n\n[1] 3",
+    "text": "This is an example function that demonstrates basic functionality.\n\nexample_function(x)\n\n\n\n\nx\n\n\nA numeric vector\n\n\nThe median of the input vector\n\n\nCodelibrary(\"pr.helpers\")\n\nexample_function(c(1, 2, 3, 4, 5))\n\n[1] 3",
     "crumbs": [
       "Documentation",
       "Reference",
@@ -183,93 +262,27 @@
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "{rpt} (R package template)",
+    "objectID": "man/pr_request_url.html",
+    "href": "man/pr_request_url.html",
+    "title": "pr.helpers",
     "section": "",
-    "text": "The goal of {rpt} is to …\n\n\nYou can install the development version of {rpt} from GitHub with:\n# install.packages(\"pak\")\npak::pak(\"UCD-SERG/rpt\")\n\n\n\nThis is a basic example which shows you how to solve a common problem:\nlibrary(rpt)\n## basic example code\n\n\n\n\n\nThis package uses altdoc with Quarto to build its documentation site. To build and preview the documentation locally:\n# Load the package\npkgload::load_all()\n\n# Render the documentation\naltdoc::render_docs()\n\n# Preview the site\naltdoc::preview_docs()\nThe documentation is automatically built and deployed to GitHub Pages via GitHub Actions when changes are pushed to the main branch.\n\n\n\n\nIf you’re looking for alternative R package templates, you may also want to consider:\n\nr.pkg.template - A comprehensive R package template from Insights Engineering\n\n\n\n\nPlease note that the {rpt} project is released with a Contributor Code of Conduct. By contributing to this project, you agree to abide by its terms.",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#installation",
-    "href": "index.html#installation",
-    "title": "{rpt} (R package template)",
-    "section": "",
-    "text": "You can install the development version of {rpt} from GitHub with:\n# install.packages(\"pak\")\npak::pak(\"UCD-SERG/rpt\")",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#example",
-    "href": "index.html#example",
-    "title": "{rpt} (R package template)",
-    "section": "",
-    "text": "This is a basic example which shows you how to solve a common problem:\nlibrary(rpt)\n## basic example code",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#development",
-    "href": "index.html#development",
-    "title": "{rpt} (R package template)",
-    "section": "",
-    "text": "This package uses altdoc with Quarto to build its documentation site. To build and preview the documentation locally:\n# Load the package\npkgload::load_all()\n\n# Render the documentation\naltdoc::render_docs()\n\n# Preview the site\naltdoc::preview_docs()\nThe documentation is automatically built and deployed to GitHub Pages via GitHub Actions when changes are pushed to the main branch.",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#other-r-package-template-options",
-    "href": "index.html#other-r-package-template-options",
-    "title": "{rpt} (R package template)",
-    "section": "",
-    "text": "If you’re looking for alternative R package templates, you may also want to consider:\n\nr.pkg.template - A comprehensive R package template from Insights Engineering",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#code-of-conduct",
-    "href": "index.html#code-of-conduct",
-    "title": "{rpt} (R package template)",
-    "section": "",
-    "text": "Please note that the {rpt} project is released with a Contributor Code of Conduct. By contributing to this project, you agree to abide by its terms.",
-    "crumbs": [
-      "Documentation",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "man/math_demo.html",
-    "href": "man/math_demo.html",
-    "title": "rpt",
-    "section": "",
-    "text": "The quadratic formula is given by:\n\n\n\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\)\nFor inline math, the variance is denoted \\(\\sigma^2\\), and the standard deviation is \\(\\sigma\\).\n\nmath_demo(a, b, c)\n\n\n\n\n\na\n\n\nNumeric coefficient of \\(x^2\\)\n\n\n\n\nb\n\n\nNumeric coefficient of \\(x\\)\n\n\n\n\nc\n\n\nNumeric constant term\n\n\n\nThis function demonstrates how to include formatted mathematical expressions in roxygen2 documentation using LaTeX syntax.\nThis function computes the roots of a quadratic equation of the form:\n\n\n\\(ax^2 + bx + c = 0\\)\nThe discriminant is \\(\\Delta = b^2 - 4ac\\). When \\(\\Delta &gt; 0\\), there are two real roots. When \\(\\Delta = 0\\), there is one repeated real root. When \\(\\Delta &lt; 0\\), there are two complex conjugate roots.\nAdditional mathematical notation examples:\n\n\nSum notation: \\(\\sum_{i=1}^{n} x_i\\)\n\n\nIntegral: \\(\\int_{0}^{\\infty} e^{-x} dx = 1\\)\n\n\nMatrix multiplication:  = + \n\n\nGreek letters: \\(\\alpha, \\beta, \\gamma, \\delta\\)\n\n\nA numeric vector of length 1 or 2 containing the root(s) of the equation. Complex roots are returned as complex numbers.\n\n\nCodelibrary(\"rpt\")\n\n# Two real roots: x^2 - 5x + 6 = 0\n# Solution: x = 2 or x = 3\nmath_demo(1, -5, 6)\n\n[1] 3 2\n\nCode# One repeated root: x^2 - 4x + 4 = 0\n# Solution: x = 2\nmath_demo(1, -4, 4)\n\n[1] 2\n\nCode# Complex roots: x^2 + 2x + 5 = 0\n# Solution: x = -1 ± 2i\nmath_demo(1, 2, 5)\n\n[1] -1+2i -1-2i",
+    "text": "Build a pull/merge request URL from a git remote\n\npr_request_url(remote_url, source_branch, target_branch)\n\n\n\n\n\nremote_url\n\n\nA git remote URL.\n\n\n\n\nsource_branch\n\n\nThe source branch name.\n\n\n\n\ntarget_branch\n\n\nThe target branch name.\n\n\n\nA URL string that can be used to open a new pull request (GitHub) or merge request (GitLab).\n\n\nCodelibrary(\"pr.helpers\")\n\npr_request_url(\n  \"https://github.com/OWNER/REPO.git\",\n  source_branch = \"feature/new-thing\",\n  target_branch = \"main\"\n)\n\n[1] \"https://github.com/OWNER/REPO/compare/main...feature%2Fnew-thing?expand=1\"",
     "crumbs": [
       "Documentation",
       "Reference",
-      "math_demo"
+      "pr_request_url"
     ]
   },
   {
-    "objectID": "man/math_demo.html#demonstrate-latex-math-formatting-in-roxygen",
-    "href": "man/math_demo.html#demonstrate-latex-math-formatting-in-roxygen",
-    "title": "rpt",
+    "objectID": "man/pr_request_url.html#build-a-pullmerge-request-url-from-a-git-remote",
+    "href": "man/pr_request_url.html#build-a-pullmerge-request-url-from-a-git-remote",
+    "title": "pr.helpers",
     "section": "",
-    "text": "The quadratic formula is given by:\n\n\n\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\)\nFor inline math, the variance is denoted \\(\\sigma^2\\), and the standard deviation is \\(\\sigma\\).\n\nmath_demo(a, b, c)\n\n\n\n\n\na\n\n\nNumeric coefficient of \\(x^2\\)\n\n\n\n\nb\n\n\nNumeric coefficient of \\(x\\)\n\n\n\n\nc\n\n\nNumeric constant term\n\n\n\nThis function demonstrates how to include formatted mathematical expressions in roxygen2 documentation using LaTeX syntax.\nThis function computes the roots of a quadratic equation of the form:\n\n\n\\(ax^2 + bx + c = 0\\)\nThe discriminant is \\(\\Delta = b^2 - 4ac\\). When \\(\\Delta &gt; 0\\), there are two real roots. When \\(\\Delta = 0\\), there is one repeated real root. When \\(\\Delta &lt; 0\\), there are two complex conjugate roots.\nAdditional mathematical notation examples:\n\n\nSum notation: \\(\\sum_{i=1}^{n} x_i\\)\n\n\nIntegral: \\(\\int_{0}^{\\infty} e^{-x} dx = 1\\)\n\n\nMatrix multiplication:  = + \n\n\nGreek letters: \\(\\alpha, \\beta, \\gamma, \\delta\\)\n\n\nA numeric vector of length 1 or 2 containing the root(s) of the equation. Complex roots are returned as complex numbers.\n\n\nCodelibrary(\"rpt\")\n\n# Two real roots: x^2 - 5x + 6 = 0\n# Solution: x = 2 or x = 3\nmath_demo(1, -5, 6)\n\n[1] 3 2\n\nCode# One repeated root: x^2 - 4x + 4 = 0\n# Solution: x = 2\nmath_demo(1, -4, 4)\n\n[1] 2\n\nCode# Complex roots: x^2 + 2x + 5 = 0\n# Solution: x = -1 ± 2i\nmath_demo(1, 2, 5)\n\n[1] -1+2i -1-2i",
+    "text": "Build a pull/merge request URL from a git remote\n\npr_request_url(remote_url, source_branch, target_branch)\n\n\n\n\n\nremote_url\n\n\nA git remote URL.\n\n\n\n\nsource_branch\n\n\nThe source branch name.\n\n\n\n\ntarget_branch\n\n\nThe target branch name.\n\n\n\nA URL string that can be used to open a new pull request (GitHub) or merge request (GitLab).\n\n\nCodelibrary(\"pr.helpers\")\n\npr_request_url(\n  \"https://github.com/OWNER/REPO.git\",\n  source_branch = \"feature/new-thing\",\n  target_branch = \"main\"\n)\n\n[1] \"https://github.com/OWNER/REPO/compare/main...feature%2Fnew-thing?expand=1\"",
     "crumbs": [
       "Documentation",
       "Reference",
-      "math_demo"
+      "pr_request_url"
     ]
   },
   {
@@ -277,7 +290,7 @@
     "href": "vignettes/articles/quarto_article.html",
     "title": "Advanced Quarto Article",
     "section": "",
-    "text": "UC Davis Seroepidemiology Research Group (UCD-SERG)\n\n2026-04-06\nCode\nlibrary(rpt)",
+    "text": "pr.helpers authors\n\n2027-01-01\nCode\nlibrary(pr.helpers)",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -316,7 +329,7 @@
     "href": "vignettes/articles/quarto_article.html#advanced-quarto-features",
     "title": "Advanced Quarto Article",
     "section": "3 Advanced Quarto Features",
-    "text": "3 Advanced Quarto Features\n\n3.1 Cross-References\nQuarto makes it easy to create cross-references. For example, see Figure 1 for a scatter plot and Table 1 for a summary table.\n\n\nCode\n# Generate sample data\nset.seed(123)\nx &lt;- rnorm(100)\ny &lt;- 2 * x + rnorm(100, 0, 0.5)\n\n# Create scatter plot\nplot(x, y, \n     main = \"Example Scatter Plot\",\n     xlab = \"X Variable\",\n     ylab = \"Y Variable\",\n     pch = 16,\n     col = rgb(0.2, 0.4, 0.6, 0.6))\nabline(lm(y ~ x), col = \"red\", lwd = 2)\n\n\n\n\n\nFigure 1: Scatter plot demonstrating cross-referencing\n\n\n\n\n\n\n\n\n\n\n3.2 Summary Tables\n\n\nCode\ndata_summary &lt;- data.frame(\n  Statistic = c(\"Mean\", \"Median\", \"SD\", \"Min\", \"Max\"),\n  X = c(mean(x), median(x), sd(x), min(x), max(x)),\n  Y = c(mean(y), median(y), sd(y), min(y), max(y))\n)\n\nknitr::kable(data_summary, digits = 3)\n\n\n\n\nTable 1: Summary statistics for example data\n\n\n\n\n\n\nStatistic\nX\nY\n\n\n\n\nMean\n0.090\n0.127\n\n\nMedian\n0.062\n0.137\n\n\nSD\n0.913\n1.865\n\n\nMin\n-2.309\n-4.586\n\n\nMax\n2.187\n4.675\n\n\n\n\n\n\n\n\nAs shown in Table 1, the variables have similar distributions.\n\n\n3.3 Code Folding\nYou can make code chunks foldable:\n\n\nShow the code for data preparation\n# Prepare more complex data\ncomplex_data &lt;- data.frame(\n  id = 1:50,\n  group = rep(c(\"A\", \"B\"), each = 25),\n  value1 = rnorm(50, 100, 15),\n  value2 = rnorm(50, 50, 10)\n)\n\n# Calculate group statistics\ngroup_stats &lt;- aggregate(\n  cbind(value1, value2) ~ group, \n  data = complex_data, \n  FUN = function(x) c(mean = mean(x), sd = sd(x))\n)\n\nprint(group_stats)\n#&gt;   group value1.mean value1.sd value2.mean value2.sd\n#&gt; 1     A   101.61247  14.63952   51.727220 10.047051\n#&gt; 2     B    98.13191  13.84514   53.261796  8.934998\n\n\n\n\n3.4 Tabsets\n\nPlot ViewSummary ViewRaw Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n#&gt;        id           group               value1           value2     \n#&gt;  Min.   : 1.00   Length:50          Min.   : 79.60   Min.   :32.43  \n#&gt;  1st Qu.:13.25   Class :character   1st Qu.: 89.29   1st Qu.:46.76  \n#&gt;  Median :25.50   Mode  :character   Median : 96.64   Median :51.04  \n#&gt;  Mean   :25.50                      Mean   : 99.87   Mean   :52.49  \n#&gt;  3rd Qu.:37.75                      3rd Qu.:107.93   3rd Qu.:59.34  \n#&gt;  Max.   :50.00                      Max.   :132.98   Max.   :72.93\n\n\n\n\n#&gt;    id group    value1   value2\n#&gt; 1   1     A 132.98216 46.24397\n#&gt; 2   2     A 119.68619 44.38124\n#&gt; 3   3     A  96.02282 46.56083\n#&gt; 4   4     A 108.14791 50.90497\n#&gt; 5   5     A  93.78490 65.98509\n#&gt; 6   6     A  92.85630 49.11435\n#&gt; 7   7     A  88.17096 60.80799\n#&gt; 8   8     A  91.08074 56.30754\n#&gt; 9   9     A 124.76361 48.86360\n#&gt; 10 10     A  99.18958 34.67098\n\n\n\n\n\n\n3.5 Advanced Callouts\n\n\n\n\n\n\nImportantImportant Considerations\n\n\n\nWhen using this package in production:\n\nAlways validate input data\nCheck for missing values\nConsider computational complexity\n\n\n\n\n\n\n\n\n\nWarningPerformance Warning\n\n\n\nLarge datasets may require additional memory and processing time.\n\n\n\n\n3.6 Columns Layout\n\n\nLeft Column\nThis demonstrates a two-column layout in Quarto.\n\nFeature 1\nFeature 2\nFeature 3\n\n\nRight Column\nYou can place different content in each column.",
+    "text": "3 Advanced Quarto Features\n\n3.1 Cross-References\nQuarto makes it easy to create cross-references. For example, see Figure 1 for a scatter plot and Table 1 for a summary table.\n\n\nCode\n# Generate sample data\nset.seed(123)\nx &lt;- rnorm(100)\ny &lt;- 2 * x + rnorm(100, 0, 0.5)\n\n# Create scatter plot\nplot(x, y, \n     main = \"Example Scatter Plot\",\n     xlab = \"X Variable\",\n     ylab = \"Y Variable\",\n     pch = 16,\n     col = rgb(0.2, 0.4, 0.6, 0.6))\nabline(lm(y ~ x), col = \"red\", lwd = 2)\n\n\n\n\n\nFigure 1: Scatter plot demonstrating cross-referencing\n\n\n\n\n\n\n\n\n\n\n3.2 Summary Tables\n\n\nCode\ndata_summary &lt;- data.frame(\n  Statistic = c(\"Mean\", \"Median\", \"SD\", \"Min\", \"Max\"),\n  X = c(mean(x), median(x), sd(x), min(x), max(x)),\n  Y = c(mean(y), median(y), sd(y), min(y), max(y))\n)\n\nknitr::kable(data_summary, digits = 3)\n\n\n\n\nTable 1: Summary statistics for example data\n\n\n\n\n\n\nStatistic\nX\nY\n\n\n\n\nMean\n0.090\n0.127\n\n\nMedian\n0.062\n0.137\n\n\nSD\n0.913\n1.865\n\n\nMin\n-2.309\n-4.586\n\n\nMax\n2.187\n4.675\n\n\n\n\n\n\n\n\nAs shown in Table 1, the variables have similar distributions.\n\n\n3.3 Code Folding\nYou can make code chunks foldable:\n\n\nShow the code for data preparation\n# Prepare more complex data\ncomplex_data &lt;- data.frame(\n  id = 1:50,\n  group = rep(c(\"A\", \"B\"), each = 25),\n  value1 = rnorm(50, 100, 15),\n  value2 = rnorm(50, 50, 10)\n)\n\n# Calculate group statistics\ngroup_stats &lt;- aggregate(\n  cbind(value1, value2) ~ group, \n  data = complex_data, \n  FUN = function(x) c(mean = mean(x), sd = sd(x))\n)\n\nprint(group_stats)\n#&gt;   group value1.mean value1.sd value2.mean value2.sd\n#&gt; 1     A   101.61247  14.63952   51.727220 10.047051\n#&gt; 2     B    98.13191  13.84514   53.261796  8.934998\n\n\n\n\n3.4 Tabsets\n\nPlot ViewSummary ViewRaw Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n#&gt;        id              group        value1           value2     \n#&gt;  Min.   : 1.00   Length   :50   Min.   : 79.60   Min.   :32.43  \n#&gt;  1st Qu.:13.25   N.unique : 2   1st Qu.: 89.29   1st Qu.:46.76  \n#&gt;  Median :25.50   N.blank  : 0   Median : 96.64   Median :51.04  \n#&gt;  Mean   :25.50   Min.nchar: 1   Mean   : 99.87   Mean   :52.49  \n#&gt;  3rd Qu.:37.75   Max.nchar: 1   3rd Qu.:107.93   3rd Qu.:59.34  \n#&gt;  Max.   :50.00                  Max.   :132.98   Max.   :72.93\n\n\n\n\n#&gt;    id group    value1   value2\n#&gt; 1   1     A 132.98216 46.24397\n#&gt; 2   2     A 119.68619 44.38124\n#&gt; 3   3     A  96.02282 46.56083\n#&gt; 4   4     A 108.14791 50.90497\n#&gt; 5   5     A  93.78490 65.98509\n#&gt; 6   6     A  92.85630 49.11435\n#&gt; 7   7     A  88.17096 60.80799\n#&gt; 8   8     A  91.08074 56.30754\n#&gt; 9   9     A 124.76361 48.86360\n#&gt; 10 10     A  99.18958 34.67098\n\n\n\n\n\n\n3.5 Advanced Callouts\n\n\n\n\n\n\nImportantImportant Considerations\n\n\n\nWhen using this package in production:\n\nAlways validate input data\nCheck for missing values\nConsider computational complexity\n\n\n\n\n\n\n\n\n\nWarningPerformance Warning\n\n\n\nLarge datasets may require additional memory and processing time.\n\n\n\n\n3.6 Columns Layout\n\n\nLeft Column\nThis demonstrates a two-column layout in Quarto.\n\nFeature 1\nFeature 2\nFeature 3\n\n\nRight Column\nYou can place different content in each column.",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -434,7 +447,7 @@
     "href": "vignettes/articles/quarto_article-revealjs.html#advanced-quarto-features",
     "title": "Advanced Quarto Article",
     "section": "3 Advanced Quarto Features",
-    "text": "3 Advanced Quarto Features\nCross-References\nQuarto makes it easy to create cross-references. For example, see Figure 1 for a scatter plot and Table 1 for a summary table.\n\n\nCode\n# Generate sample data\nset.seed(123)\nx &lt;- rnorm(100)\ny &lt;- 2 * x + rnorm(100, 0, 0.5)\n\n# Create scatter plot\nplot(x, y, \n     main = \"Example Scatter Plot\",\n     xlab = \"X Variable\",\n     ylab = \"Y Variable\",\n     pch = 16,\n     col = rgb(0.2, 0.4, 0.6, 0.6))\nabline(lm(y ~ x), col = \"red\", lwd = 2)\n\n\n\n\n\nFigure 1: Scatter plot demonstrating cross-referencing\n\n\n\n\n\n\n\n\nSummary Tables\n\n\nCode\ndata_summary &lt;- data.frame(\n  Statistic = c(\"Mean\", \"Median\", \"SD\", \"Min\", \"Max\"),\n  X = c(mean(x), median(x), sd(x), min(x), max(x)),\n  Y = c(mean(y), median(y), sd(y), min(y), max(y))\n)\n\nknitr::kable(data_summary, digits = 3)\n\n\n\n\nTable 1: Summary statistics for example data\n\n\n\n\n\n\nStatistic\nX\nY\n\n\n\n\nMean\n0.090\n0.127\n\n\nMedian\n0.062\n0.137\n\n\nSD\n0.913\n1.865\n\n\nMin\n-2.309\n-4.586\n\n\nMax\n2.187\n4.675\n\n\n\n\n\n\n\n\nAs shown in Table 1, the variables have similar distributions.\nCode Folding\nYou can make code chunks foldable:\n\n\nShow the code for data preparation\n# Prepare more complex data\ncomplex_data &lt;- data.frame(\n  id = 1:50,\n  group = rep(c(\"A\", \"B\"), each = 25),\n  value1 = rnorm(50, 100, 15),\n  value2 = rnorm(50, 50, 10)\n)\n\n# Calculate group statistics\ngroup_stats &lt;- aggregate(\n  cbind(value1, value2) ~ group, \n  data = complex_data, \n  FUN = function(x) c(mean = mean(x), sd = sd(x))\n)\n\nprint(group_stats)\n#&gt;   group value1.mean value1.sd value2.mean value2.sd\n#&gt; 1     A   101.61247  14.63952   51.727220 10.047051\n#&gt; 2     B    98.13191  13.84514   53.261796  8.934998\n\n\nTabsets\n\nPlot ViewSummary ViewRaw Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n#&gt;        id           group               value1           value2     \n#&gt;  Min.   : 1.00   Length:50          Min.   : 79.60   Min.   :32.43  \n#&gt;  1st Qu.:13.25   Class :character   1st Qu.: 89.29   1st Qu.:46.76  \n#&gt;  Median :25.50   Mode  :character   Median : 96.64   Median :51.04  \n#&gt;  Mean   :25.50                      Mean   : 99.87   Mean   :52.49  \n#&gt;  3rd Qu.:37.75                      3rd Qu.:107.93   3rd Qu.:59.34  \n#&gt;  Max.   :50.00                      Max.   :132.98   Max.   :72.93\n\n\n\n\n#&gt;    id group    value1   value2\n#&gt; 1   1     A 132.98216 46.24397\n#&gt; 2   2     A 119.68619 44.38124\n#&gt; 3   3     A  96.02282 46.56083\n#&gt; 4   4     A 108.14791 50.90497\n#&gt; 5   5     A  93.78490 65.98509\n#&gt; 6   6     A  92.85630 49.11435\n#&gt; 7   7     A  88.17096 60.80799\n#&gt; 8   8     A  91.08074 56.30754\n#&gt; 9   9     A 124.76361 48.86360\n#&gt; 10 10     A  99.18958 34.67098\n\n\n\n\nAdvanced Callouts\n\n\n\n\n\n\nImportant Considerations\n\n\nWhen using this package in production:\n\nAlways validate input data\nCheck for missing values\nConsider computational complexity\n\n\n\n\n\n\n\n\n\n\nPerformance Warning\n\n\nLarge datasets may require additional memory and processing time.\n\n\n\nColumns Layout\n\n\nLeft Column\nThis demonstrates a two-column layout in Quarto.\n\nFeature 1\nFeature 2\nFeature 3\n\n\nRight Column\nYou can place different content in each column."
+    "text": "3 Advanced Quarto Features\nCross-References\nQuarto makes it easy to create cross-references. For example, see Figure 1 for a scatter plot and Table 1 for a summary table.\n\n\nCode\n# Generate sample data\nset.seed(123)\nx &lt;- rnorm(100)\ny &lt;- 2 * x + rnorm(100, 0, 0.5)\n\n# Create scatter plot\nplot(x, y, \n     main = \"Example Scatter Plot\",\n     xlab = \"X Variable\",\n     ylab = \"Y Variable\",\n     pch = 16,\n     col = rgb(0.2, 0.4, 0.6, 0.6))\nabline(lm(y ~ x), col = \"red\", lwd = 2)\n\n\n\n\n\nFigure 1: Scatter plot demonstrating cross-referencing\n\n\n\n\n\n\n\n\nSummary Tables\n\n\nCode\ndata_summary &lt;- data.frame(\n  Statistic = c(\"Mean\", \"Median\", \"SD\", \"Min\", \"Max\"),\n  X = c(mean(x), median(x), sd(x), min(x), max(x)),\n  Y = c(mean(y), median(y), sd(y), min(y), max(y))\n)\n\nknitr::kable(data_summary, digits = 3)\n\n\n\n\nTable 1: Summary statistics for example data\n\n\n\n\n\n\nStatistic\nX\nY\n\n\n\n\nMean\n0.090\n0.127\n\n\nMedian\n0.062\n0.137\n\n\nSD\n0.913\n1.865\n\n\nMin\n-2.309\n-4.586\n\n\nMax\n2.187\n4.675\n\n\n\n\n\n\n\n\nAs shown in Table 1, the variables have similar distributions.\nCode Folding\nYou can make code chunks foldable:\n\n\nShow the code for data preparation\n# Prepare more complex data\ncomplex_data &lt;- data.frame(\n  id = 1:50,\n  group = rep(c(\"A\", \"B\"), each = 25),\n  value1 = rnorm(50, 100, 15),\n  value2 = rnorm(50, 50, 10)\n)\n\n# Calculate group statistics\ngroup_stats &lt;- aggregate(\n  cbind(value1, value2) ~ group, \n  data = complex_data, \n  FUN = function(x) c(mean = mean(x), sd = sd(x))\n)\n\nprint(group_stats)\n#&gt;   group value1.mean value1.sd value2.mean value2.sd\n#&gt; 1     A   101.61247  14.63952   51.727220 10.047051\n#&gt; 2     B    98.13191  13.84514   53.261796  8.934998\n\n\nTabsets\n\nPlot ViewSummary ViewRaw Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n#&gt;        id              group        value1           value2     \n#&gt;  Min.   : 1.00   Length   :50   Min.   : 79.60   Min.   :32.43  \n#&gt;  1st Qu.:13.25   N.unique : 2   1st Qu.: 89.29   1st Qu.:46.76  \n#&gt;  Median :25.50   N.blank  : 0   Median : 96.64   Median :51.04  \n#&gt;  Mean   :25.50   Min.nchar: 1   Mean   : 99.87   Mean   :52.49  \n#&gt;  3rd Qu.:37.75   Max.nchar: 1   3rd Qu.:107.93   3rd Qu.:59.34  \n#&gt;  Max.   :50.00                  Max.   :132.98   Max.   :72.93\n\n\n\n\n#&gt;    id group    value1   value2\n#&gt; 1   1     A 132.98216 46.24397\n#&gt; 2   2     A 119.68619 44.38124\n#&gt; 3   3     A  96.02282 46.56083\n#&gt; 4   4     A 108.14791 50.90497\n#&gt; 5   5     A  93.78490 65.98509\n#&gt; 6   6     A  92.85630 49.11435\n#&gt; 7   7     A  88.17096 60.80799\n#&gt; 8   8     A  91.08074 56.30754\n#&gt; 9   9     A 124.76361 48.86360\n#&gt; 10 10     A  99.18958 34.67098\n\n\n\n\nAdvanced Callouts\n\n\n\n\n\n\nImportant Considerations\n\n\nWhen using this package in production:\n\nAlways validate input data\nCheck for missing values\nConsider computational complexity\n\n\n\n\n\n\n\n\n\n\nPerformance Warning\n\n\nLarge datasets may require additional memory and processing time.\n\n\n\nColumns Layout\n\n\nLeft Column\nThis demonstrates a two-column layout in Quarto.\n\nFeature 1\nFeature 2\nFeature 3\n\n\nRight Column\nYou can place different content in each column."
   },
   {
     "objectID": "vignettes/articles/quarto_article-revealjs.html#working-with-package-functions",
@@ -539,14 +552,14 @@
     "href": "vignettes/quarto_vignette-revealjs.html#references",
     "title": "Quarto Vignette Example",
     "section": "8 References",
-    "text": "8 References\nFor more information, see:\n\nQuarto Documentation\nUsing Quarto with R\nR Core Team (2024)\nUCD-SERG (2024)\n\n\n\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nUCD-SERG. 2024. Rpt: R Package Template. https://github.com/UCD-SERG/rpt."
+    "text": "8 References\nFor more information, see:\n\nQuarto Documentation\nUsing Quarto with R\nR Core Team (2024)\npr.helpers authors (2024)\n\n\n\n\n\npr.helpers authors. 2024. Pr.helpers: R Package Template. https://github.com/d-morrison/pr.helpers.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/."
   },
   {
     "objectID": "vignettes/quarto_vignette.html",
     "href": "vignettes/quarto_vignette.html",
     "title": "Quarto Vignette Example",
     "section": "",
-    "text": "Codelibrary(rpt)",
+    "text": "Codelibrary(pr.helpers)",
     "crumbs": [
       "Documentation",
       "Articles",
@@ -642,7 +655,7 @@
     "href": "vignettes/quarto_vignette.html#references",
     "title": "Quarto Vignette Example",
     "section": "\n8 References",
-    "text": "8 References\nFor more information, see:\n\nQuarto Documentation\nUsing Quarto with R\nR Core Team (2024)\nUCD-SERG (2024)",
+    "text": "8 References\nFor more information, see:\n\nQuarto Documentation\nUsing Quarto with R\nR Core Team (2024)\npr.helpers authors (2024)",
     "crumbs": [
       "Documentation",
       "Articles",
