@@ -257,7 +257,7 @@ This article demonstrates the advanced capabilities of Quarto for creating rich,
 
 ## Learn More
 
-- Visit the [package website](https://d-morrison.github.io/pr.helpers/)
+- Visit the [package website](https://morrison-lab.github.io/pr.helpers/)
 - Check out the [GitHub repository](https://github.com/d-morrison/pr.helpers)
 - Read the [Quarto documentation](https://quarto.org/)
 
